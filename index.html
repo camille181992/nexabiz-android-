@@ -153,7 +153,16 @@ function totalFees(){return db.services.reduce((a,x)=>a+Number(x.fee||0),0)}
 function totalPayroll(){return db.payroll.reduce((a,x)=>a+Number(x.amount||0),0)}
 function show(page){document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page))}
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)show(b.dataset.page)});
-document.getElementById("addProduct").onclick=()=>{let name=pName.value.trim(),price=Number(pPrice.value),qty=Number(pQty.value);if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(qty)||qty<0){alert("Tanpri antre non, pri ak kantite ki valab.");return}db.products.push({id:id(),code:"NX-"+Date.now().toString().slice(-6),name,price,qty});pName.value=pPrice.value=pQty.value="";save()};
+ document.getElementById("addProduct").onclick=()=>{
+let name=pName.value.trim(),price=Number(pPrice.value),cost=Number(pCost.value),qty=Number(pQty.value);
+if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(cost)||cost<0||!Number.isInteger(qty)||qty<0){
+alert("Tanpri antre non, pri acha, pri vann ak kantite ki valab.");
+return
+}
+db.products.push({id:id(),code:"NX-"+Date.now().toString().slice(-6),name,price,cost,qty});
+pName.value=pPrice.value=pCost.value=pQty.value="";
+save()
+};
 document.getElementById("addSale").onclick=()=>{let p=db.products.find(x=>x.id===saleProduct.value),qty=Number(saleQty.value),paid=Number(salePaid.value||0);if(!p||!Number.isInteger(qty)||qty<1){alert("Chwazi yon pwodwi ak kantite ki valab.");return}if(qty>p.qty){alert("Stok pa ase pou kantite sa a.");return}let total=p.price*qty;if(paid<total){alert("Montan kliyan bay la pa sifi. Total la se "+money(total));return}p.qty-=qty;db.sales.push({id:id(),date:new Date().toLocaleString(),name:p.name,qty,total,paid,change:paid-total,cashier:saleCashier.value.trim(),customer:saleCustomer.value.trim()});saleMessage.textContent="Lavant anrejistre. Total: "+money(total)+" • Monnen: "+money(paid-total);saleQty.value="1";salePaid.value="";save()};
 document.getElementById("addService").onclick=()=>{let amount=Number(svcAmount.value),fee=Number(svcFee.value||0);if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(fee)||fee<0){alert("Verifye montan ak frè a.");return}db.services.push({id:id(),date:new Date().toLocaleString(),provider:svcProvider.value,type:svcType.value,amount,fee,ref:svcRef.value.trim(),staff:svcStaff.value.trim()});svcAmount.value="";svcFee.value="0";svcRef.value="";save()};
 document.getElementById("addStaff").onclick=()=>{let name=staffName.value.trim();if(!name){alert("Antre non anplwaye a.");return}db.staff.push({id:id(),name,role:staffRole.value,phone:staffPhone.value.trim()});staffName.value=staffPhone.value="";save()};
