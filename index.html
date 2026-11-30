@@ -152,21 +152,7 @@ if (window.supabase && window.supabase.createClient) {
   );
 }
 "use strict";
-alert(supabaseClient ? "Bibliyotèk Supabase chaje." : "Bibliyotèk Supabase pa chaje.");
-supabaseClient
-  .from("organizations")
-  .select("id")
-  .limit(1)
-  .then(({ error }) => {
-    alert(
-      error
-        ? "Supabase reponn, men gen yon pwoblèm aksè: " + error.message
-        : "Koneksyon Supabase reyisi."
-    );
-  })
-  .catch(error => {
-    alert("Pa kapab kontakte Supabase: " + error.message);
-  });
+
 const KEY="nexiabiz_v1";
 const fresh=()=>({business:"BENCIA MULTI SERVICES",receipt:"BENCIA MULTI SERVICES",products:[],sales:[],services:[],staff:[],payroll:[],lang:"ht"});
 let db;
