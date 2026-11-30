@@ -138,7 +138,19 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 </section>
 <footer>NexiaBiz • Vèsyon baz pou tès lokal</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://gwkjleahvycfstcfgigy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dE5M3F-lRmGwilwG-S0S8g_FppjHIKq";
+
+let supabaseClient = null;
+
+if (window.supabase && window.supabase.createClient) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}
 "use strict";
 const KEY="nexiabiz_v1";
 const fresh=()=>({business:"BENCIA MULTI SERVICES",receipt:"BENCIA MULTI SERVICES",products:[],sales:[],services:[],staff:[],payroll:[],lang:"ht"});
