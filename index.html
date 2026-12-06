@@ -62,6 +62,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 <button onclick="loginAdmin()">Konekte</button>
 <p id="loginMessage"></p>
 </div>
+<div id="passwordReset">
+<h3>Chanje modpas administratè</h3>
+<input id="newAdminPassword" type="password" placeholder="Nouvo modpas">
+<button onclick="updateAdminPassword()">Chanje modpas</button>
+<p id="resetMessage"></p>
+</div>
   <div class="card">
     <h2>Gestion et contrôle</h2>
     <p>Espas administrasyon NexiaBiz</p>
@@ -175,6 +181,24 @@ async function connecterAdmin(email, password) {
 async function deconnecterAdmin() {
   if (!supabaseClient) return;
   return await supabaseClient.auth.signOut();
+}
+async function updateAdminPassword() {
+const password = document.getElementById("newAdminPassword").value;
+const message = document.getElementById("resetMessage");
+
+if (!password) {
+message.textContent = "Antre nouvo modpas la.";
+return;
+}
+
+const { error } = await supabaseClient.auth.updateUser({
+password: password
+});
+
+if (error) {
+message.textContent = "Chanjman modpas la echwe.";
+} else {
+message.textContent = "Modpas la chanje avèk siksè.";
 }
 async function loginAdmin() {
 const email = document.getElementById("adminEmail").value.trim();
