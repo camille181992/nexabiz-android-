@@ -214,7 +214,7 @@ return;
 const { data, error } = await connecterAdmin(email, password);
 
 if (error) {
-message.textContent = "Koneksyon echwe. Verifye imel ak modpas la.";
+message.textContent = "Erè Supabase: " + error.message;
 return;
 }
 
