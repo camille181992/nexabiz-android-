@@ -55,6 +55,13 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 </div>
 </section>
 <section id="admin">
+<div id="adminLogin">
+<h3>Koneksyon Administratè</h3>
+<input id="adminEmail" type="email" placeholder="Imèl administratè">
+<input id="adminPassword" type="password" placeholder="Modpas">
+<button onclick="loginAdmin()">Konekte</button>
+<p id="loginMessage"></p>
+</div>
   <div class="card">
     <h2>Gestion et contrôle</h2>
     <p>Espas administrasyon NexiaBiz</p>
@@ -150,6 +157,43 @@ if (window.supabase && window.supabase.createClient) {
     SUPABASE_URL,
     SUPABASE_KEY
   );
+}
+
+// FONKSYON KONEKSYON KONT SUPABASE
+
+async function connecterAdmin(email, password) {
+  if (!supabaseClient) {
+    return { error: { message: "Koneksyon Supabase pa disponib." } };
+  }
+
+  return await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+}
+
+async function deconnecterAdmin() {
+  if (!supabaseClient) return;
+  return await supabaseClient.auth.signOut();
+}
+async function loginAdmin() {
+const email = document.getElementById("adminEmail").value.trim();
+const password = document.getElementById("adminPassword").value;
+const message = document.getElementById("loginMessage");
+
+if (!email || !password) {
+message.textContent = "Antre imel ak modpas ou.";
+return;
+}
+
+const { data, error } = await connecterAdmin(email, password);
+
+if (error) {
+message.textContent = "Koneksyon echwe. Verifye imel ak modpas la.";
+return;
+}
+
+message.textContent = "Koneksyon reyisi!";
 }
 "use strict";
 
