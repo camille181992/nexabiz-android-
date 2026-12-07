@@ -166,7 +166,17 @@ if (window.supabase && window.supabase.createClient) {
 }
 
 // FONKSYON KONEKSYON KONT SUPABASE
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      const resetBox = document.getElementById("passwordReset");
 
+      if (resetBox) {
+        resetBox.style.display = "block";
+      }
+    }
+  });
+}
 async function connecterAdmin(email, password) {
   if (!supabaseClient) {
     return { error: { message: "Koneksyon Supabase pa disponib." } };
