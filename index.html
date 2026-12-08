@@ -212,24 +212,47 @@ message.textContent = "Modpas la chanje avèk siksè.";
 }
 }
 async function loginAdmin() {
-const email = document.getElementById("adminEmail").value.trim();
-const password = document.getElementById("adminPassword").value;
-const message = document.getElementById("loginMessage");
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
 
-if (!email || !password) {
-message.textContent = "Antre imel ak modpas ou.";
-return;
+  if (!email || !password) {
+    message.textContent = "Antre imel ak modpas ou.";
+    return;
+  }
+
+  const { data, error } = await connecterAdmin(email, password);
+
+  if (error) {
+    message.textContent = "Erè Supabase: " + error.message;
+    return;
+  }
+
+  const { data: member, error: memberError } = await supabaseClient
+    .from("business_members")
+    .select("business_id, role")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
+  if (memberError) {
+    message.textContent = "Erè lè n ap chèche wòl la: " + memberError.message;
+    return;
+  }
+
+  if (!member) {
+    message.textContent = "Kont lan pa asosye ak okenn biznis.";
+    return;
+  }
+
+  window.nexiabizSession = {
+    userId: data.user.id,
+    businessId: member.business_id,
+    role: member.role
+  };
+
+  message.textContent = "Koneksyon reyisi! Wòl: " + member.role;
 }
 
-const { data, error } = await connecterAdmin(email, password);
-
-if (error) {
-message.textContent = "Erè Supabase: " + error.message;
-return;
-}
-
-message.textContent = "Koneksyon reyisi!";
-}
 "use strict";
 
 const KEY="nexiabiz_v1";
