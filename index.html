@@ -187,7 +187,6 @@ async function connecterAdmin(email, password) {
     password: password
   });
 }
-
 async function deconnecterAdmin() {
   if (!supabaseClient) return;
   return await supabaseClient.auth.signOut();
