@@ -190,7 +190,18 @@ async function connecterAdmin(email, password) {
 }
 async function deconnecterAdmin() {
   if (!supabaseClient) return;
-  return await supabaseClient.auth.signOut();
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Erè dekoneksyon: " + error.message);
+    return;
+  }
+
+  window.nexiabizSession = null;
+
+  document.getElementById("adminLogout").style.display = "none";
+  document.getElementById("loginMessage").textContent = "Ou dekonekte avèk siksè.";
 }
 async function updateAdminPassword() {
 const password = document.getElementById("newAdminPassword").value;
@@ -251,8 +262,8 @@ async function loginAdmin() {
   };
 
   message.textContent = "Koneksyon reyisi! Wòl: " + member.role;
+document.getElementById("adminLogout").style.display = "inline-block";
 }
-
 "use strict";
 
 const KEY="nexiabiz_v1";
