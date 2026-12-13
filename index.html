@@ -201,7 +201,8 @@ async function deconnecterAdmin() {
 
   window.nexiabizSession = null;
 
-  document.getElementById("adminLogout").style.display = "none";
+ document.getElementById("adminPassword").value = "";
+document.getElementById("adminEmail").value = ""; document.getElementById("adminLogout").style.display = "none";
   document.getElementById("loginMessage").textContent = "Ou dekonekte avèk siksè.";
 }
 async function updateAdminPassword() {
