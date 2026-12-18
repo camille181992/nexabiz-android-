@@ -262,7 +262,7 @@ async function loginAdmin() {
     businessId: member.business_id,
     role: member.role
   };
-await loadEmployees();
+loadEmployees().catch(error => console.error("Erè lis anplwaye:", error));
   message.textContent = "Koneksyon reyisi! Wòl: " + member.role;
 document.getElementById("adminLogout").style.display = "inline-block";
 }
