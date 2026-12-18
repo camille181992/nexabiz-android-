@@ -262,7 +262,7 @@ async function loginAdmin() {
     businessId: member.business_id,
     role: member.role
   };
-
+await loadEmployees();
   message.textContent = "Koneksyon reyisi! Wòl: " + member.role;
 document.getElementById("adminLogout").style.display = "inline-block";
 }
@@ -293,7 +293,87 @@ save()
 };
 document.getElementById("addSale").onclick=()=>{let p=db.products.find(x=>x.id===saleProduct.value),qty=Number(saleQty.value),paid=Number(salePaid.value||0);if(!p||!Number.isInteger(qty)||qty<1){alert("Chwazi yon pwodwi ak kantite ki valab.");return}if(qty>p.qty){alert("Stok pa ase pou kantite sa a.");return}let total=p.price*qty;if(paid<total){alert("Montan kliyan bay la pa sifi. Total la se "+money(total));return}p.qty-=qty;db.sales.push({id:id(),date:new Date().toLocaleString(),name:p.name,qty,total,paid,change:paid-total,cashier:saleCashier.value.trim(),customer:saleCustomer.value.trim()});saleMessage.textContent="Lavant anrejistre. Total: "+money(total)+" • Monnen: "+money(paid-total);saleQty.value="1";salePaid.value="";save()};
 document.getElementById("addService").onclick=()=>{let amount=Number(svcAmount.value),fee=Number(svcFee.value||0);if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(fee)||fee<0){alert("Verifye montan ak frè a.");return}db.services.push({id:id(),date:new Date().toLocaleString(),provider:svcProvider.value,type:svcType.value,amount,fee,ref:svcRef.value.trim(),staff:svcStaff.value.trim()});svcAmount.value="";svcFee.value="0";svcRef.value="";save()};
-document.getElementById("addStaff").onclick=()=>{let name=staffName.value.trim();if(!name){alert("Antre non anplwaye a.");return}db.staff.push({id:id(),name,role:staffRole.value,phone:staffPhone.value.trim()});staffName.value=staffPhone.value="";save()};
+async function loadEmployees() {
+  const session = window.nexiabizSession;
+  const staffRows = document.getElementById("staffRows");
+
+  if (!session || !session.businessId) {
+    staffRows.innerHTML =
+      '<tr><td colspan="4">Konekte kòm administratè pou wè anplwaye yo.</td></tr>';
+    return;
+  }
+
+  const { data: employees, error } = await supabase
+    .from("employees")
+    .select("id, full_name, role, phone")
+    .eq("business_id", session.businessId);
+
+  if (error) {
+    console.error("Erè chajman anplwaye:", error);
+    staffRows.innerHTML =
+      '<tr><td colspan="4">Erè pandan chajman lis anplwaye yo.</td></tr>';
+    return;
+  }
+
+  staffRows.innerHTML = (employees || []).map(employee => `
+    <tr>
+      <td>${esc(employee.full_name || "")}</td>
+      <td>${esc(employee.role || "")}</td>
+      <td>${esc(employee.phone || "")}</td>
+      <td>—</td>
+    </tr>
+  `).join("") || 
+    '<tr><td colspan="4">Pa gen anplwaye anrejistre.</td></tr>';
+}
+document.getElementById("addStaff").onclick = async () => {
+  const name = document.getElementById("staffName").value.trim();
+  const roleLabel = document.getElementById("staffRole").value;
+  const phone = document.getElementById("staffPhone").value.trim();
+
+  if (!name) {
+    alert("Antre non anplwaye a.");
+    return;
+  }
+
+  const session = window.nexiabizSession;
+
+  if (!session || !session.businessId) {
+    alert("Ou dwe konekte kòm administratè anvan.");
+    return;
+  }
+
+  const roleMap = {
+    "Administratè": "admin",
+    "Responsab stok": "stock_manager",
+    "Kesye": "cashier",
+    "Anplwaye": "employee",
+    "Manadjè": "manager"
+  };
+
+  const role = roleMap[roleLabel] || roleLabel;
+
+  const { data, error } = await supabase
+    .from("employees")
+    .insert({
+      business_id: session.businessId,
+      full_name: name,
+      role: role,
+      phone: phone || null
+    })
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Erè Supabase:", error);
+    alert("Anplwaye a pa anrejistre: " + error.message);
+    return;
+  }
+
+  document.getElementById("staffName").value = "";
+  document.getElementById("staffPhone").value = "";
+await loadEmployees();
+  alert("Anplwaye a anrejistre avèk siksè!");
+};
 document.getElementById("addPayroll").onclick=()=>{let employee=db.staff.find(x=>x.id===payEmployee.value),amount=Number(payAmount.value),period=payPeriod.value.trim();if(!employee||!period||!Number.isFinite(amount)||amount<=0){alert("Chwazi anplwaye a, peryòd la, epi antre yon montan valab.");return}db.payroll.push({id:id(),date:new Date().toLocaleDateString(),employee:employee.name,period,amount,method:payMethod.value});payAmount.value="";save()};
 function del(kind,key){if(!confirm("Ou sèten ou vle retire eleman sa a?"))return;db[kind]=db[kind].filter(x=>x.id!==key);save()}
 function render(){
