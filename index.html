@@ -301,19 +301,71 @@ footer{
     </table>
   </div>
 </div>
-
-</section>
 <section id="sales">
-<div class="card"><h2>Kès ak lavant</h2><div class="row">
-<div><label>Pwodwi</label><select id="saleProduct"></select></div>
-<div><label>Kantite</label><input id="saleQty" type="number" min="1" value="1"></div>
-<div><label>Kliyan (opsyonèl)</label><input id="saleCustomer" placeholder="Non kliyan"></div>
-<div><label>Kantite lajan kliyan bay (HTG)</label><input id="salePaid" type="number" min="0" step="0.01"></div>
-<div><label>Kesye</label><input id="saleCashier" placeholder="Non kesye"></div>
-</div><button class="primary" id="addSale">Anrejistre lavant</button><p id="saleMessage" class="muted">Chwazi pwodwi a pou wè pri total la nan mesaj konfimasyon an.</p></div>
-<div class="card"><h3>Istorik lavant</h3><div class="tablewrap"><table><thead><tr><th>Dat</th><th>Pwodwi</th><th>Kantite</th><th>Total</th><th>Peye</th><th>Monnen</th><th>Kesye</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
-</section>
 
+<div class="card">
+  <h2>🧾 Kès ak lavant</h2>
+  <p class="muted">Anrejistre lavant, kontwole peman epi swiv monnen kliyan yo.</p>
+
+  <div class="row">
+
+    <div>
+      <label for="saleProduct">Chwazi pwodwi</label>
+      <select id="saleProduct"></select>
+    </div>
+
+    <div>
+      <label for="saleQty">Kantite</label>
+      <input id="saleQty" type="number" min="1" value="1">
+    </div>
+
+    <div>
+      <label for="saleCustomer">Non kliyan (opsyonèl)</label>
+      <input id="saleCustomer" placeholder="Non kliyan">
+    </div>
+
+    <div>
+      <label for="salePaid">Lajan kliyan bay (HTG)</label>
+      <input id="salePaid" type="number" min="0" step="0.01" placeholder="0.00">
+    </div>
+
+    <div>
+      <label for="saleCashier">Non kesye</label>
+      <input id="saleCashier" placeholder="Non kesye">
+    </div>
+
+  </div>
+
+  <button class="primary" id="addSale">＋ Anrejistre lavant</button>
+
+  <div class="notice" style="margin-top:15px">
+    <strong>Enfòmasyon sou peman</strong>
+    <p id="saleMessage" class="muted">Chwazi pwodwi a pou wè enfòmasyon sou pri total la.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📋 Istorik lavant</h3>
+  <p class="muted">Lis tranzaksyon ki deja anrejistre.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dat</th>
+          <th>Pwodwi</th>
+          <th>Kantite</th>
+          <th>Total</th>
+          <th>Peye</th>
+          <th>Monnen</th>
+          <th>Kesye</th>
+        </tr>
+      </thead>
+      <tbody id="saleRows"></tbody>
+    </table>
+  </div>
+</div>
+</section>
 <section id="services">
 <div class="card"><h2>MonCash ak NatCash</h2><div class="row">
 <div><label>Sèvis</label><select id="svcProvider"><option>MonCash</option><option>NatCash</option></select></div>
