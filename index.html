@@ -535,8 +535,68 @@ document.getElementById("addPayroll").onclick=()=>{let employee=db.staff.find(x=
 function del(kind,key){if(!confirm("Ou sèten ou vle retire eleman sa a?"))return;db[kind]=db[kind].filter(x=>x.id!==key);save()}
 function render(){
  businessHeader.textContent=db.business+" • NexiaBiz";businessNameHome.textContent=db.business;businessNameInput.value=db.business;receiptTitle.value=db.receipt;
- statProducts.textContent=db.products.length;statSales.textContent=money(totalSales());statServices.textContent=db.services.length;statLow.textContent=db.products.filter(p=>p.qty<=5).length;
- productRows.innerHTML=db.products.map(p=>`<tr><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${money(p.price)}</td><td>${p.qty}</td><td><button class="danger" onclick="del('products','${p.id}')">Retire</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">Pa gen pwodwi ankò.</td></tr>';
+ // GRAFIK LAVANT DASHBOARD
+const chartBox=document.getElementById("dashboardChart");
+
+if(chartBox){
+  const salesByDay={};
+
+  db.sales.forEach(s=>{
+    const day=String(s.date||"").slice(0,10);
+    if(day){
+      salesByDay[day]=(salesByDay[day]||0)+Number(s.total||0);
+    }
+  });
+
+  const days=Object.keys(salesByDay).sort().slice(-7);
+  const maxValue=Math.max(1,...days.map(d=>salesByDay[d]));
+
+  chartBox.innerHTML=days.length
+    ? `<div style="display:flex;align-items:flex-end;gap:12px;height:190px;padding:15px 5px;overflow-x:auto">
+      ${days.map(day=>{
+        const height=Math.max(5,(salesByDay[day]/maxValue)*130);
+        return `<div style="flex:1;min-width:45px;text-align:center">
+          <div style="font-size:11px;margin-bottom:5px">${money(salesByDay[day])}</div>
+          <div style="height:${height}px;background:linear-gradient(180deg,#16A6A1,#1769AA);border-radius:7px 7px 0 0"></div>
+          <div style="font-size:11px;margin-top:7px">${esc(day.slice(5))}</div>
+        </div>`;
+      }).join("")}
+    </div>`
+    : '<p class="empty">Pa gen lavant pou grafik la montre ankò.</p>';
+}
+
+// AKTIVITE RESAN YO
+const activityBox=document.getElementById("dashboardActivity");
+
+if(activityBox){
+  const activities=[
+    ...db.sales.map(s=>({
+      date:s.date,
+      type:"Lavant",
+      name:s.name,
+      amount:s.total
+    })),
+    ...db.services.map(s=>({
+      date:s.date,
+      type:"Sèvis",
+      name:s.provider+" - "+s.type,
+      amount:s.amount
+    }))
+  ];
+
+  activities.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+
+  activityBox.innerHTML=activities.length
+    ? activities.slice(0,5).map(a=>`
+      <div style="padding:12px 0;border-bottom:1px solid #DCE4EE">
+        <strong>${esc(a.type)}</strong>
+        <span class="right">${money(a.amount)}</span>
+        <div class="muted">${esc(a.name||"")}</div>
+        <div class="muted small">${esc(a.date||"")}</div>
+      </div>
+    `).join("")
+    : '<p class="empty">Pa gen aktivite anrejistre ankò.</p>';
+} productRows.innerHTML=db.products.map(p=>`<tr><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${money(p.price)}</td><td>${p.qty}</td><td><button class="danger" onclick="del('products','${p.id}')">Retire</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">Pa gen pwodwi ankò.</td></tr>';
  saleProduct.innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${money(p.price)} (stok ${p.qty})</option>`).join("")||'<option value="">Ajoute pwodwi anvan</option>';
  saleRows.innerHTML=db.sales.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(s.change)}</td><td>${esc(s.cashier)}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">Pa gen lavant ankò.</td></tr>';
  serviceRows.innerHTML=db.services.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.provider)}</td><td>${esc(s.type)}</td><td>${money(s.amount)}</td><td>${money(s.fee)}</td><td>${esc(s.staff)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">Pa gen tranzaksyon ankò.</td></tr>';
