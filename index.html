@@ -249,14 +249,60 @@ footer{
   </div>
 </section>
 <section id="products">
-<div class="card"><h2>Jesyon pwodwi ak stok</h2><div class="row">
-<div><label>Non pwodwi</label><input id="pName" placeholder="Egzanp: Dlo"></div>
-<div><label>Pri vann (HTG)</label><input id="pPrice" type="number" min="0" step="0.01"></div><div><label>Pri acha (HTG)</label><input id="pCost" type="number" min="0" step="0.01"></div>
-<div><label>Kantite nan stok</label><input id="pQty" type="number" min="0" step="1"></div>
-</div><button class="primary" id="addProduct">Ajoute pwodwi</button></div>
-<div class="card"><h3>Lis pwodwi</h3><div class="tablewrap"><table><thead><tr><th>Kòd</th><th>Pwodwi</th><th>Pri</th><th>Kantite</th><th>Aksyon</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
-</section>
 
+<div class="card">
+  <h2>📦 Jesyon pwodwi ak stok</h2>
+  <p class="muted">Anrejistre pwodwi yo, pri acha, pri vann ak kantite ki disponib.</p>
+
+  <div class="row">
+
+    <div>
+      <label for="pName">Non pwodwi</label>
+      <input id="pName" placeholder="Egzanp: Dlo">
+    </div>
+
+    <div>
+      <label for="pPrice">Pri vann (HTG)</label>
+      <input id="pPrice" type="number" min="0" step="0.01" placeholder="0.00">
+    </div>
+
+    <div>
+      <label for="pCost">Pri acha (HTG)</label>
+      <input id="pCost" type="number" min="0" step="0.01" placeholder="0.00">
+    </div>
+
+    <div>
+      <label for="pQty">Kantite nan stok</label>
+      <input id="pQty" type="number" min="0" step="1" placeholder="0">
+    </div>
+
+  </div>
+
+  <button class="primary" id="addProduct">＋ Ajoute pwodwi</button>
+</div>
+
+<div class="card">
+  <h3>📋 Lis pwodwi yo</h3>
+  <p class="muted">Konsilte pwodwi, pri ak kantite ki anrejistre nan sistèm nan.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kòd</th>
+          <th>Pwodwi</th>
+          <th>Pri vann</th>
+          <th>Kantite</th>
+          <th>Aksyon</th>
+        </tr>
+      </thead>
+
+      <tbody id="productRows"></tbody>
+    </table>
+  </div>
+</div>
+
+</section>
 <section id="sales">
 <div class="card"><h2>Kès ak lavant</h2><div class="row">
 <div><label>Pwodwi</label><select id="saleProduct"></select></div>
