@@ -6,35 +6,155 @@
 <meta name="theme-color" content="#12345a">
 <title>NexiaBiz</title>
 <style>
-:root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ee;--ink:#172536;--muted:#617286;--white:#fff;--red:#b42318;--green:#137547}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--navy);color:white;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.sub{font-size:12px;opacity:.85}
-main{max-width:1100px;margin:18px auto;padding:0 14px 40px}
-nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
-nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--navy);padding:10px 13px;border-radius:10px;font-weight:650}
-nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
-section{display:none}section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;box-shadow:0 1px 3px #10243a0a}
-h1,h2,h3{margin:0 0 12px}h2{font-size:21px}h3{font-size:16px}
-.stat{font-size:25px;font-weight:800;color:var(--navy);margin-top:6px}
-label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #c8d4e1;border-radius:9px;background:white;color:var(--ink);font:inherit}
-button{cursor:pointer} .primary,.danger,.soft{border:0;border-radius:9px;padding:10px 14px;font-weight:700;margin-top:10px}
-.primary{background:var(--blue);color:white}.danger{background:#fee4e2;color:var(--red)}.soft{background:#eaf1f8;color:var(--navy)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f6f8fb;color:#40536a}
-.tablewrap{overflow:auto}
-.muted{color:var(--muted);font-size:13px}.notice{background:#fff7df;border:1px solid #f0d58a;padding:12px;border-radius:10px;color:#654d13;margin-bottom:12px}
-.ok{color:var(--green);font-weight:700}.empty{color:var(--muted);padding:12px;text-align:center}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.small{font-size:12px}.right{float:right}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
-@media(max-width:560px){.brand{font-size:19px}header{padding:12px}.card{padding:13px}}
+:root{
+  --navy:#102D50;
+  --blue:#1769AA;
+  --turquoise:#16A6A1;
+  --bg:#F2F5F9;
+  --line:#DCE4EE;
+  --ink:#172536;
+  --muted:#64748B;
+  --white:#FFFFFF;
+  --red:#B42318;
+  --green:#137547;
+  --shadow:0 5px 18px rgba(16,45,80,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.5;
+}
+header{
+  background:linear-gradient(120deg,#102D50,#1769AA);
+  color:white;
+  padding:18px 16px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 4px 14px rgba(0,0,0,.14);
+}
+.head{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{font-size:24px;font-weight:850;letter-spacing:.4px}
+.sub{font-size:12px;opacity:.9}
+main{max-width:1100px;margin:22px auto;padding:0 14px 40px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}
+nav button{
+  white-space:nowrap;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--navy);
+  padding:11px 15px;
+  border-radius:11px;
+  font-weight:700;
+}
+nav button.active{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+section{display:none}
+section.active{display:block}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin:0 0 14px;
+  box-shadow:var(--shadow);
+}
+h1,h2,h3{margin:0 0 13px;color:var(--navy)}
+h2{font-size:22px}
+h3{font-size:17px}
+.stat{font-size:27px;font-weight:850;color:var(--blue);margin-top:7px}
+label{display:block;font-weight:700;font-size:13px;margin:11px 0 6px}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #C8D4E1;
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(23,105,170,.12);
+}
+button{cursor:pointer}
+.primary,.danger,.soft{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:750;
+  margin-top:10px;
+}
+.primary{background:var(--blue);color:white}
+.danger{background:#FEE4E2;color:var(--red)}
+.soft{background:#E8F4F4;color:#087C78}
+.row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  min-width:540px;
+}
+th,td{
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+th{background:#F2F6FA;color:var(--navy);font-weight:750}
+.tablewrap{overflow-x:auto;border-radius:10px}
+.muted{color:var(--muted);font-size:13px}
+.notice{
+  background:#FFF7DF;
+  border:1px solid #F0D58A;
+  padding:13px;
+  border-radius:11px;
+  color:#654D13;
+  margin-bottom:14px;
+}
+.ok{color:var(--green);font-weight:750}
+.empty{color:var(--muted);padding:14px;text-align:center}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.small{font-size:12px}
+.right{float:right}
+footer{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:22px;
+}
+@media(max-width:560px){
+  .brand{font-size:21px}
+  header{padding:13px}
+  main{margin:14px auto;padding:0 11px 30px}
+  .card{padding:14px}
+  .grid{grid-template-columns:1fr}
+  nav button{padding:10px 12px}
+}
 </style>
 </head>
 <body>
