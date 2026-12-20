@@ -476,6 +476,8 @@ async function deconnecterAdmin() {
   }
 
   window.nexiabizSession = null;
+const managementMenu = document.getElementById("adminManagementMenu");
+if (managementMenu) managementMenu.style.display = "none";
 document.getElementById("adminPassword").value = ""; document.getElementById("adminPassword").defaultValue = "";
 document.getElementById("adminPassword").setAttribute("value", "");
 document.getElementById("adminEmail").value = ""; document.getElementById("adminEmail").defaultValue = ""; document.getElementById("adminLogout").style.display = "none";
@@ -538,6 +540,12 @@ async function loginAdmin() {
     businessId: member.business_id,
     role: member.role
   };
+const managementMenu = document.getElementById("adminManagementMenu");
+
+if (managementMenu) {
+  managementMenu.style.display =
+    member.role === "admin" ? "block" : "none";
+}
 loadEmployees().catch(error => console.error("Erè lis anplwaye:", error));
   message.textContent = "Koneksyon reyisi! Wòl: " + member.role;
 document.getElementById("adminLogout").style.display = "inline-block";
