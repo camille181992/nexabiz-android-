@@ -556,8 +556,7 @@ function totalSales(){return db.sales.reduce((a,x)=>a+Number(x.total||0),0)}
 function totalFees(){return db.services.reduce((a,x)=>a+Number(x.fee||0),0)}
 function totalPayroll(){return db.payroll.reduce((a,x)=>a+Number(x.amount||0),0)}
 function show(page){document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page))}
-document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)show(b.dataset.page)});
- document.getElementById("addProduct").onclick=()=>{
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)show(b.dataset.page)}); document.getElementById("addProduct").onclick=()=>{
 let name=pName.value.trim(),price=Number(pPrice.value),cost=Number(pCost.value),qty=Number(pQty.value);
 if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(cost)||cost<0||!Number.isInteger(qty)||qty<0){
 alert("Tanpri antre non, pri acha, pri vann ak kantite ki valab.");
