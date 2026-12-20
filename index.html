@@ -163,48 +163,84 @@ button{cursor:pointer}
   margin-top:10px;
   transition:filter .2s,transform .2s;
 }
-.primary{background:var(--blue);color:white}
+
+.primary,.danger,.soft{
+  border:0;
+  border-radius:11px;
+  padding:12px 17px;
+  font-weight:750;
+  margin-top:10px;
+  transition:filter .2s,transform .2s,box-shadow .2s;
+}
+.primary{
+  background:var(--blue);
+  color:white;
+  box-shadow:0 3px 8px rgba(23,105,170,.16);
+}
 .danger{background:#FEE4E2;color:var(--red)}
 .soft{background:#E8F4F4;color:#087C78}
+
+.primary:hover,.danger:hover,.soft:hover{
+  filter:brightness(.96);
+  transform:translateY(-1px);
+}
+
 .row{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:12px;
+  gap:14px;
 }
+
 table{
   width:100%;
   border-collapse:collapse;
   font-size:14px;
   min-width:540px;
+  background:white;
 }
 th,td{
   text-align:left;
-  padding:12px;
+  padding:13px;
   border-bottom:1px solid var(--line);
   vertical-align:top;
 }
-th{background:#F2F6FA;color:var(--navy);font-weight:750}
-.tablewrap{overflow-x:auto;border-radius:10px}
+th{
+  background:#F0F5FA;
+  color:var(--navy);
+  font-weight:800;
+}
+tbody tr:hover{background:#F8FAFC}
+
+.tablewrap{
+  overflow-x:auto;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+
 .muted{color:var(--muted);font-size:13px}
+
 .notice{
   background:#FFF7DF;
   border:1px solid #F0D58A;
-  padding:13px;
-  border-radius:11px;
+  padding:14px;
+  border-radius:12px;
   color:#654D13;
   margin-bottom:14px;
 }
+
 .ok{color:var(--green);font-weight:750}
-.empty{color:var(--muted);padding:14px;text-align:center}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{color:var(--muted);padding:16px;text-align:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 .small{font-size:12px}
 .right{float:right}
+
 footer{
   color:var(--muted);
   font-size:12px;
   text-align:center;
-  padding:22px;
+  padding:24px 16px;
 }
+
 @media(max-width:560px){
   .brand{font-size:21px}
   header{padding:13px}
@@ -212,6 +248,7 @@ footer{
   .card{padding:14px}
   .grid{grid-template-columns:1fr}
   nav button{padding:10px 12px}
+  .row{grid-template-columns:1fr}
 }
 </style>
 </head>
