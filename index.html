@@ -626,6 +626,30 @@ nav button{
   }
 
 }
+@media(max-width:600px){
+
+  nav{
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr);
+    gap:6px;
+    padding:8px;
+    margin:8px 10px;
+  }
+
+  nav button{
+    width:100%;
+    min-width:0;
+    min-height:36px;
+    padding:7px 5px;
+    font-size:12px;
+    margin:0;
+  }
+
+  nav button[data-page="admin"]{
+    grid-column:1/-1;
+  }
+
+}
 </style>
 </head>
 <body>
