@@ -1257,5 +1257,18 @@ exportData.onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:"app
 backupReset.onclick=()=>{if(confirm("ATANSYON: sa ap efase tout done NexiaBiz ki sere nan navigatè sa a. Fè ekspòtasyon anvan. Kontinye?")){localStorage.removeItem(KEY);db=fresh();save()}};
 render();
 </script>
+<script>
+  document.getElementById("menuToggle")
+    .addEventListener("click", function () {
+      const nav = document.getElementById("nav");
+      const closed = nav.classList.toggle("menu-closed");
+
+      this.setAttribute("aria-expanded", String(!closed));
+
+      this.textContent = closed
+        ? "☰ Ouvri meni"
+        : "✕ Fèmen meni";
+    });
+</script>
 </body>
 </html>
