@@ -1152,8 +1152,7 @@ document.getElementById("addStaff").onclick = async () => {
   };
 
   const role = roleMap[roleLabel] || roleLabel;
-
-  const { data, error } = await supabase
+const { data, error } = await supabaseClient
     .from("employees")
     .insert({
       business_id: session.businessId,
