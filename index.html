@@ -1257,17 +1257,26 @@ backupReset.onclick=()=>{if(confirm("ATANSYON: sa ap efase tout done NexiaBiz ki
 render();
 </script>
 <script>
-  document.getElementById("menuToggle")
-    .addEventListener("click", function () {
-      const nav = document.getElementById("nav");
-      const closed = nav.classList.toggle("menu-closed");
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("nav");
 
-      this.setAttribute("aria-expanded", String(!closed));
+  menuToggle.addEventListener("click", function () {
+    const closed = mainNav.classList.toggle("menu-closed");
 
-      this.textContent = closed
-        ? "☰ Ouvri meni"
-        : "✕ Fèmen meni";
+    this.setAttribute("aria-expanded", String(!closed));
+
+    this.textContent = closed
+      ? "☰ Ouvri meni"
+      : "✕ Fèmen meni";
+  });
+
+  mainNav.querySelectorAll("button[data-page]").forEach(button => {
+    button.addEventListener("click", function () {
+      mainNav.classList.add("menu-closed");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰ Ouvri meni";
     });
+  });
 </script>
 </body>
 </html>
