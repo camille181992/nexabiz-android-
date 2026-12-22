@@ -1114,7 +1114,8 @@ const { data: employees, error } = await supabaseClient
     return;
   }
 nexiabizEmployees = employees || [];
-  staffRows.innerHTML = (employees || []).map(employee => `
+
+ staffRows.innerHTML = (employees || []).map(employee => `
     <tr>
       <td>${esc(employee.full_name || "")}</td>
       <td>${esc(employee.job_title || "")}</td>
