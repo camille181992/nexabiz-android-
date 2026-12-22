@@ -1093,6 +1093,7 @@ save()
 };
 document.getElementById("addSale").onclick=()=>{let p=db.products.find(x=>x.id===saleProduct.value),qty=Number(saleQty.value),paid=Number(salePaid.value||0);if(!p||!Number.isInteger(qty)||qty<1){alert("Chwazi yon pwodwi ak kantite ki valab.");return}if(qty>p.qty){alert("Stok pa ase pou kantite sa a.");return}let total=p.price*qty;if(paid<total){alert("Montan kliyan bay la pa sifi. Total la se "+money(total));return}p.qty-=qty;db.sales.push({id:id(),date:new Date().toLocaleString(),name:p.name,qty,total,paid,change:paid-total,cashier:saleCashier.value.trim(),customer:saleCustomer.value.trim()});saleMessage.textContent="Lavant anrejistre. Total: "+money(total)+" • Monnen: "+money(paid-total);saleQty.value="1";salePaid.value="";save()};
 document.getElementById("addService").onclick=()=>{let amount=Number(svcAmount.value),fee=Number(svcFee.value||0);if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(fee)||fee<0){alert("Verifye montan ak frè a.");return}db.services.push({id:id(),date:new Date().toLocaleString(),provider:svcProvider.value,type:svcType.value,amount,fee,ref:svcRef.value.trim(),staff:svcStaff.value.trim()});svcAmount.value="";svcFee.value="0";svcRef.value="";save()};
+let nexiabizEmployees = [];
 async function loadEmployees() {
   const session = window.nexiabizSession;
   const staffRows = document.getElementById("staffRows");
@@ -1112,7 +1113,7 @@ const { data: employees, error } = await supabaseClient
       '<tr><td colspan="4">Erè pandan chajman lis anplwaye yo.</td></tr>';
     return;
   }
-
+nexiabizEmployees = employees || [];
   staffRows.innerHTML = (employees || []).map(employee => `
     <tr>
       <td>${esc(employee.full_name || "")}</td>
