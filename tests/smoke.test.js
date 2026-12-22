@@ -18,3 +18,22 @@ test("NexiaBiz package.json contains test script", () => {
   const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.equal(pkg.scripts.test, "node --test");
 });
+test("HTML contains essential structure", () => {
+  const html = require("node:fs")
+    .readFileSync("index.html", "utf8");
+
+  assert.match(html, /<!doctype html>/i);
+  assert.match(html, /<head\b[^>]*>/i);
+  assert.match(html, /<body\b[^>]*>/i);
+  assert.match(html, /<\/html>/i);
+});
+
+test("Essential navigation elements exist", () => {
+  const html = require("node:fs")
+    .readFileSync("index.html", "utf8");
+
+  assert.match(html, /id="nav"/);
+  assert.match(html, /id="menuToggle"/);
+  assert.match(html, /id="home"/);
+  assert.match(html, /id="admin"/);
+});
