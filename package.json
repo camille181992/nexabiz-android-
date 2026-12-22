@@ -1,0 +1,9 @@
+{
+  "name": "nexiabiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NexiaBiz business management platform",
+  "scripts": {
+    "test": "node --test"
+  }
+}
