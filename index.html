@@ -1246,9 +1246,7 @@ if(activityBox){
  saleRows.innerHTML=db.sales.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(s.change)}</td><td>${esc(s.cashier)}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">Pa gen lavant ankò.</td></tr>';
  serviceRows.innerHTML=db.services.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.provider)}</td><td>${esc(s.type)}</td><td>${money(s.amount)}</td><td>${money(s.fee)}</td><td>${esc(s.staff)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">Pa gen tranzaksyon ankò.</td></tr>';
  staffRows.innerHTML=db.staff.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.role)}</td><td>${esc(s.phone)}</td><td><button class="danger" onclick="del('staff','${s.id}')">Retire</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">Pa gen anplwaye ankò.</td></tr>';
- payEmployee.innerHTML=db.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")||'<option value="">Ajoute anplwaye anvan</option>';
- payRows.innerHTML=db.payroll.slice().reverse().map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.employee)}</td><td>${esc(p.period)}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">Pa gen peman ankò.</td></tr>';
- reportSales.textContent=money(totalSales());reportFees.textContent=money(totalFees());reportPayroll.textContent=money(totalPayroll());
+ payEmployee.innerHTML=db.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")||'<option value="">Ajoute anplwaye anvan</option>'; reportSales.textContent=money(totalSales());reportFees.textContent=money(totalFees());reportPayroll.textContent=money(totalPayroll());
  language.value=db.lang||"ht";
 }
 saveSettings.onclick=()=>{db.business=businessNameInput.value.trim()||"Biznis mwen";db.receipt=receiptTitle.value.trim()||db.business;save();alert("Paramèt yo anrejistre.")};
