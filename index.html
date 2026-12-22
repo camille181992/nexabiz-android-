@@ -1148,15 +1148,24 @@ document.getElementById("addStaff").onclick = async () => {
     "Anplwaye": "employee",
     "Manadjè": "manager"
   };
+const role = roleMap[roleLabel] || roleLabel;
 
-  const role = roleMap[roleLabel] || roleLabel;
+if (role === "admin") {
+  alert("Se sèlman administratè otorize yo ki ka bay dwa administratè.");
+  return;
+}
+
 const { data, error } = await supabaseClient
-    .from("employees")
-    .insert({
-     .select("id, full_name, job_title, system_role, phone")
-    .select()
-    .single();
-
+  .from("employees")
+  .insert({
+    business_id: session.businessId,
+    full_name: name,
+    phone: phone,
+    job_title: roleLabel,
+    system_role: role
+  })
+  .select("id, full_name, job_title, system_role, phone")
+  .single();
   if (error) {
     console.error("Erè Supabase:", error);
     alert("Anplwaye a pa anrejistre: " + error.message);
