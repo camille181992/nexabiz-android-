@@ -1114,7 +1114,11 @@ const { data: employees, error } = await supabaseClient
     return;
   }
 nexiabizEmployees = employees || [];
-
+document.getElementById("payEmployee").innerHTML =
+  nexiabizEmployees.map(employee =>
+    `<option value="${esc(employee.id)}">${esc(employee.full_name || "")}</option>`
+  ).join("") ||
+  '<option value="">Pa gen anplwaye anrejistre</option>';
  staffRows.innerHTML = (employees || []).map(employee => `
     <tr>
       <td>${esc(employee.full_name || "")}</td>
