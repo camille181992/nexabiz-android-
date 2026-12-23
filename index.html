@@ -1182,7 +1182,33 @@ const { data, error } = await supabaseClient
 await loadEmployees();
   alert("Anplwaye a anrejistre avèk siksè!");
 };
-document.getElementById("addPayroll").onclick=()=>{let db.staff.find(x=>x.id===payEmployee.value),amount=Number(payAmount.value),period=payPeriod.value.trim();if(!employee||!period||!Number.isFinite(amount)||amount<=0){alert("Chwazi anplwaye a, peryòd la, epi antre yon montan valab.");return}db.payroll.push({id:id(),date:new Date().toLocaleDateString(),employee:employee.name,period,amount,method:payMethod.value});payAmount.value="";save()};
+
+document.getElementById("addPayroll").onclick = () => {
+  const employee = db.staff.find(
+    x => x.id === payEmployee.value
+  );
+
+  const amount = Number(payAmount.value);
+  const period = payPeriod.value.trim();
+
+  if (!employee || !period || !Number.isFinite(amount) || amount <= 0) {
+    alert("Chwazi anplwaye a, peryòd la, epi antre yon montan valab.");
+    return;
+  }
+
+  db.payroll.push({
+    id: id(),
+    date: new Date().toLocaleDateString(),
+    employee: employee.name,
+    period: period,
+    amount: amount,
+    method: payMethod.value
+  });
+
+  payAmount.value = "";
+  save();
+};
+
 function del(kind,key){if(!confirm("Ou sèten ou vle retire eleman sa a?"))return;db[kind]=db[kind].filter(x=>x.id!==key);save()}
 function render(){
  businessHeader.textContent=db.business+" • NexiaBiz";businessNameHome.textContent=db.business;businessNameInput.value=db.business;receiptTitle.value=db.receipt;
